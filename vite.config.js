@@ -1,0 +1,1 @@
+export default { build:{ cssCodeSplit:false, chunkSizeWarningLimit:5000, rollupOptions:{ output:{ manualChunks(id){ if(id.includes('node_modules/three')) return 'three'; if(id.includes('artdata')) return 'art'; } } } } };

@@ -1,0 +1,59 @@
+{
+  "accountAssociation": {
+    "header": "eyJmaWQiOjkwMTgyMywidHlwZSI6ImN1c3RvZHkiLCJrZXkiOiIweEE3YTUyMzg5MzYxQzU5MTUwOTQ1NUU5NzQ3NDdFODFhMDlhQ2Y3NzcifQ",
+    "payload": "eyJkb21haW4iOiJ0b2Fka2FydC5mdW4ifQ",
+    "signature": "Fs2rpJh/oplA+3CZRU6tS0PQ8kloOm6VbW/AYLAHl0sBKh3SeK1c1r70TxNZ0Q2UxaUcf2EzUweqTxX0A0SR4hw="
+  },
+  "miniapp": {
+    "version": "1",
+    "name": "Toad Kart",
+    "iconUrl": "https://toadkart.fun/icon-1024.png",
+    "homeUrl": "https://toadkart.fun/",
+    "imageUrl": "https://toadkart.fun/fc-v7.png",
+    "buttonTitle": "Enter the Grand Prix",
+    "splashImageUrl": "https://toadkart.fun/splash-v2.png",
+    "splashBackgroundColor": "#0a1530",
+    "subtitle": "Race the rune nebula",
+    "description": "Race the Three Keepers through Tobyworld's rune nebula, break Kiribako boxes and outrun Toadgod. Free.",
+    "primaryCategory": "games",
+    "tags": [
+      "kart",
+      "racing",
+      "toby",
+      "tobyworld",
+      "game"
+    ],
+    "heroImageUrl": "https://toadkart.fun/og-v7.png",
+    "tagline": "Outrun Toadgod",
+    "ogTitle": "Toad Kart: Tobyworld GP",
+    "ogDescription": "Race the Keepers through the rune nebula. Outrun Toadgod. Free in your browser.",
+    "ogImageUrl": "https://toadkart.fun/og-v7.png",
+    "webhookUrl": "https://ddhhepbculvyunejnhtw.supabase.co/functions/v1/tk-notify"
+  },
+  "frame": {
+    "version": "1",
+    "name": "Toad Kart",
+    "iconUrl": "https://toadkart.fun/icon-1024.png",
+    "homeUrl": "https://toadkart.fun/",
+    "imageUrl": "https://toadkart.fun/fc-v7.png",
+    "buttonTitle": "Enter the Grand Prix",
+    "splashImageUrl": "https://toadkart.fun/splash-v2.png",
+    "splashBackgroundColor": "#0a1530",
+    "subtitle": "Race the rune nebula",
+    "description": "Race the Three Keepers through Tobyworld's rune nebula, break Kiribako boxes and outrun Toadgod. Free.",
+    "primaryCategory": "games",
+    "tags": [
+      "kart",
+      "racing",
+      "toby",
+      "tobyworld",
+      "game"
+    ],
+    "heroImageUrl": "https://toadkart.fun/og-v7.png",
+    "tagline": "Outrun Toadgod",
+    "ogTitle": "Toad Kart: Tobyworld GP",
+    "ogDescription": "Race the Keepers through the rune nebula. Outrun Toadgod. Free in your browser.",
+    "ogImageUrl": "https://toadkart.fun/og-v7.png",
+    "webhookUrl": "https://ddhhepbculvyunejnhtw.supabase.co/functions/v1/tk-notify"
+  }
+}

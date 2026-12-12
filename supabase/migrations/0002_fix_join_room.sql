@@ -1,0 +1,2 @@
+-- applied remotely as fix_join_room_ambiguity
+-- kept for local history; see private.join_room/leave_room/set_room_open (var renamed to c)

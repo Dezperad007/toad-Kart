@@ -1,0 +1,2 @@
+-- Refresh display_name on every submit + rename-all helper.
+-- Applied remotely as lb_rename_on_submit on ddhhepbculvyunejnhtw.

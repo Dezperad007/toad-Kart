@@ -1,0 +1,4 @@
+-- Lobby presence (tk-lobby) + track leaderboard RPCs.
+-- Applied remotely as lobby_presence_and_track_leaderboard on ddhhepbculvyunejnhtw.
+-- Design: solo Quick/Campaign top-7 per track via tk_submit_track_time / tk_track_leaderboard.
+-- Presence payload is status-only (menu|group|racing); no room codes.

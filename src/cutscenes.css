@@ -1,0 +1,184 @@
+/* t145u: vault-style typography and chrome for divine cutscenes.
+   Fonts: Raleway Black wordmark (as on bushidotoadz.world/vault), Cinzel titles,
+   Shippori Mincho kanji. Palette: #001F3F / #000d1a / #e0b23a / #fff1b8. */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Raleway:wght@400;600;800;900&family=Shippori+Mincho:wght@500&display=swap');
+
+.tkcs{
+  --gold:#e0b23a; --gold-soft:#f0c75a; --gold-pale:#fff1b8; --navy:#001126; --navy-deep:#000308;
+  --ink:#eef4ff; --muted:#c5d0e0;
+  position:absolute; inset:0; z-index:10000; overflow:hidden; color:var(--ink);
+  font-family:Raleway, system-ui, sans-serif;
+  background:#000308;
+  opacity:0; pointer-events:none;
+}
+.tkcs.tkcs-on{ pointer-events:auto; }
+.tkcs.tkcs-in{ opacity:1; transition:opacity 0.45s ease; }
+.tkcs.tkcs-out{ opacity:0; transition:opacity 0.28s ease; pointer-events:none; }
+
+.tkcs-canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+
+.tkcs-stars{
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,241,184,0.5), transparent 60%),
+    radial-gradient(1px 1px at 78% 9%, rgba(255,255,255,0.35), transparent 60%),
+    radial-gradient(1px 1px at 41% 33%, rgba(255,241,184,0.3), transparent 60%),
+    radial-gradient(1px 1px at 88% 47%, rgba(255,255,255,0.3), transparent 60%),
+    radial-gradient(1px 1px at 23% 62%, rgba(255,241,184,0.35), transparent 60%),
+    radial-gradient(1px 1px at 63% 74%, rgba(255,255,255,0.25), transparent 60%),
+    radial-gradient(1px 1px at 7% 88%, rgba(255,241,184,0.3), transparent 60%),
+    radial-gradient(1px 1px at 52% 93%, rgba(255,255,255,0.25), transparent 60%);
+  background-size:420px 520px; opacity:0.55; mix-blend-mode:screen;
+}
+.tkcs-vignette{
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0,3,8,0.55) 100%);
+}
+.tkcs-kanji{
+  position:absolute; right:1.2rem; top:18%; bottom:18%;
+  writing-mode:vertical-rl; font-family:"Shippori Mincho", serif;
+  font-size:clamp(4.5rem, 18vh, 9rem); line-height:1; color:rgba(224,178,58,0.07);
+  pointer-events:none; user-select:none; letter-spacing:0.12em;
+}
+
+.tkcs-letterbox{ position:absolute; left:0; right:0; height:11%; background:#000308; z-index:2; }
+.tkcs-letterbox-top{ top:0; }
+.tkcs-letterbox-bot{ bottom:0; display:flex; align-items:flex-start; justify-content:center; }
+.tkcs-rule{
+  position:absolute; left:4%; right:4%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(224,178,58,0.55), transparent);
+}
+.tkcs-letterbox-top .tkcs-rule{ bottom:0; }
+.tkcs-letterbox-bot .tkcs-rule{ top:0; }
+.tkcs-skip{
+  position:relative; z-index:1; margin-top:0.7rem;
+  font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+  color:rgba(255,241,184,0.55); opacity:0; transition:opacity 0.4s ease 0.8s;
+}
+.tkcs.tkcs-in .tkcs-skip{ opacity:1; }
+.tkcs.tkcs-s .tkcs-skip{ opacity:0; transition:opacity 0.4s ease; }
+
+.tkcs-ornaments{ position:absolute; inset:11.4%; pointer-events:none; z-index:3; }
+.tkcs-ornaments i{
+  position:absolute; width:10px; height:10px; border-color:rgba(224,178,58,0.7); border-style:solid;
+}
+.tkcs-ornaments i:nth-child(1){ top:0; left:0; border-width:1px 0 0 1px; }
+.tkcs-ornaments i:nth-child(2){ top:0; right:0; border-width:1px 1px 0 0; }
+.tkcs-ornaments i:nth-child(3){ bottom:0; left:0; border-width:0 0 1px 1px; }
+.tkcs-ornaments i:nth-child(4){ bottom:0; right:0; border-width:0 1px 1px 0; }
+
+.tkcs-copy{
+  position:absolute; left:0; right:0; top:8%; z-index:4; pointer-events:none;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  padding:0 1.5rem;
+  max-height:34%;
+}
+.tkcs-scrim{
+  position:absolute; left:50%; top:-12%; transform:translateX(-50%);
+  width:min(56rem, 96%); height:15.5rem;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(0,8,20,0.88) 0%, rgba(0,8,20,0.62) 48%, rgba(0,8,20,0) 76%);
+  pointer-events:none; z-index:-1;
+}
+.tkcs-wordmark{
+  display:flex; align-items:center; gap:0.45em; color:#fff;
+  font-weight:900; letter-spacing:0.08em; font-size:clamp(0.7rem, 1.6vw, 1rem);
+  opacity:0.9; margin-bottom:0.85rem;
+}
+.tkcs-wm{ display:inline-flex; align-items:center; gap:0.02em; }
+.tkcs-notch, .tkcs-coin{
+  display:inline-block; width:0.74em; height:0.74em; border-radius:50%;
+  background:currentColor; position:relative;
+}
+.tkcs-notch::after, .tkcs-coin::after{
+  content:""; position:absolute; top:38%; height:24%; background:#000308;
+}
+.tkcs-coin::after{ left:12%; right:12%; }
+.tkcs-notch::after{ left:12%; right:0; }
+.tkcs-notch-flip::after{ left:0; right:12%; }
+
+.tkcs-kicker, .tkcs-title, .tkcs-sub, .tkcs-quote, .tkcs-cite{
+  opacity:0; transform:translateY(12px);
+}
+.tkcs.tkcs-k .tkcs-kicker,
+.tkcs.tkcs-t .tkcs-title, .tkcs.tkcs-t .tkcs-sub,
+.tkcs.tkcs-q .tkcs-quote,
+.tkcs.tkcs-s .tkcs-cite{
+  opacity:1; transform:none;
+  transition:opacity 0.55s ease, transform 0.55s ease;
+}
+
+.tkcs-kicker{
+  font-family:Cinzel, serif; font-weight:700; font-size:clamp(0.62rem, 1.4vw, 0.8rem);
+  letter-spacing:0.32em; text-transform:uppercase; color:var(--gold);
+  margin-bottom:0.45rem;
+  text-shadow:0 1px 2px #000, 0 2px 10px rgba(0,0,0,0.9), 0 0 16px rgba(224,178,58,0.35);
+}
+.tkcs-title{
+  font-family:Cinzel, serif; font-weight:700;
+  font-size:clamp(1.35rem, 4.2vw, 3.1rem);
+  letter-spacing:0.16em; text-transform:uppercase;
+  color:#fff; margin:0 0 0.35rem; line-height:1.15;
+  text-shadow:
+    0 0 18px rgba(224,178,58,0.65),
+    0 0 42px rgba(224,178,58,0.28),
+    0 2px 8px #000,
+    0 6px 22px rgba(0,0,0,0.95);
+}
+.tkcs-sub{
+  font-size:clamp(0.68rem, 1.4vw, 0.85rem); letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--gold-pale); margin:0 0 1rem;
+  text-shadow:0 1px 2px #000, 0 2px 10px rgba(0,0,0,0.95);
+}
+.tkcs-quote{
+  max-width:36rem; margin:0; font-size:clamp(0.85rem, 1.7vw, 1.15rem);
+  line-height:1.55; font-weight:400; color:#f2f6fc; font-style:italic;
+  text-wrap:balance;
+  text-shadow:0 1px 2px #000, 0 3px 14px rgba(0,0,0,0.95);
+}
+.tkcs-cite{
+  display:block; margin-top:0.65rem;
+  font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase;
+  font-style:normal; color:rgba(255,241,184,0.9);
+  text-shadow:0 1px 2px #000, 0 2px 10px rgba(0,0,0,0.9);
+}
+
+/* reduced motion: navy panel, no 3D */
+.tkcs.tkcs-reduce .tkcs-canvas{ display:none; }
+.tkcs.tkcs-reduce{
+  background:radial-gradient(ellipse at 50% -10%, #06224a 0%, #001126 40%, #000308 100%);
+}
+.tkcs.tkcs-reduce .tkcs-kicker,
+.tkcs.tkcs-reduce .tkcs-title,
+.tkcs.tkcs-reduce .tkcs-sub,
+.tkcs.tkcs-reduce .tkcs-quote,
+.tkcs.tkcs-reduce .tkcs-cite{ transition:none; }
+
+@media (prefers-reduced-motion: reduce){
+  .tkcs-kicker, .tkcs-title, .tkcs-sub, .tkcs-quote, .tkcs-cite{ transition:none; }
+}
+
+@media (max-width: 640px){
+  .tkcs-letterbox{ height:13%; }
+  .tkcs-kanji{ font-size:4.2rem; right:0.4rem; }
+  .tkcs-copy{ top:10%; padding:0 1rem; }
+  .tkcs-quote{ font-size:0.92rem; }
+}
+
+/* easy achievements: short, quieter banner */
+.tkcs.tkcs-easy .tkcs-title{ font-size:clamp(1.15rem, 3.4vw, 2.4rem); }
+.tkcs.tkcs-easy .tkcs-letterbox{ height:11%; }
+.tkcs.tkcs-legendary .tkcs-title{
+  text-shadow:
+    0 0 22px rgba(224,178,58,0.85),
+    0 0 54px rgba(224,178,58,0.4),
+    0 2px 8px #000,
+    0 6px 22px rgba(0,0,0,0.95);
+}
+.tkcs.tkcs-t .tkcs-title{ animation: tkcs-goldpulse 2.6s ease-in-out infinite; }
+@keyframes tkcs-goldpulse{
+  0%,100%{ text-shadow: 0 0 18px rgba(224,178,58,0.65), 0 0 42px rgba(224,178,58,0.28), 0 2px 8px #000, 0 6px 22px rgba(0,0,0,0.95); }
+  50%{ text-shadow: 0 0 28px rgba(255,232,160,0.95), 0 0 64px rgba(224,178,58,0.55), 0 2px 8px #000, 0 6px 22px rgba(0,0,0,0.95); }
+}
+

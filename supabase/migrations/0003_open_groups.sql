@@ -1,0 +1,7 @@
+-- 0003_open_groups.sql (+ follow-ups)
+-- Open Groups: public listings + request-to-join (Private-by-default).
+-- Remote migrations: open_groups_browser + later execute_sql heartbeats/sanitize fix.
+-- rooms: visibility, host_name, list_id, updated_at
+-- join_requests + RLS; private RPCs with public tk_* wrappers
+-- list_open_groups only public+open+fresh heartbeat (<2m); codes never listed
+-- get_join_request returns room_code only after accept
