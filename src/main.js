@@ -1589,9 +1589,9 @@ function garageToast(msg){ toastShare(msg); }
 let deepMt=(()=>{ const v=params.get('mt')||''; return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v)?v.toLowerCase():''; })();
 let deepMtHost=(params.get('h')||'').replace(/[<>"&']/g,'').slice(0,16);
 let deepCroak=(!params.get('mt')&&params.get('croak'))?(deepMtHost||'A toad'):''; // t99u: tapped a croak (no public room attached)
-function markDeepRoom(list, rows){ if(deepCroak&&!deepMt){ const st=$('ostat'); if(st) st.textContent=`🐸 ${deepCroak} croaked! Join an open group below, or ask them for their room code.`; deepCroak=''; return; } if(!deepMt||!list) return; const row=list.querySelector(`.ogrow[data-lid="${deepMt}"]`);
+function markDeepRoom(list, rows){ if(deepCroak&&!deepMt){ const st=$('ostat'); if(st) st.textContent=`🌀 ${deepCroak} croaked! Join an open group below, or ask them for their room code.`; deepCroak=''; return; } if(!deepMt||!list) return; const row=list.querySelector(`.ogrow[data-lid="${deepMt}"]`);
   const st=$('ostat');
-  if(row){ row.classList.add('ogdeep'); try{ row.scrollIntoView({ behavior:'smooth', block:'center' }); }catch{} if(st) st.textContent=`🐸 ${deepMtHost||'That'} room is open — tap “Request to join”.`; }
+  if(row){ row.classList.add('ogdeep'); try{ row.scrollIntoView({ behavior:'smooth', block:'center' }); }catch{} if(st) st.textContent=`🌀 ${deepMtHost||'That'} room is open — tap “Request to join”.`; }
   else if(st) st.textContent='That room already started or closed — here are the groups open right now.';
   deepMt=''; }
 // t99u: "Croak & alerts" card. Croak = ping every OTHER toad with alerts on ("come race!"). Test = this device only.
@@ -1606,15 +1606,15 @@ async function sendCroak(btn, code){
   try{ await Net.ensureSession(); if(P.prof) { P.prof.name=name; saveP(); }
     const r=await Notify.croak({ code, name }); window.__tkLastCroak=r;
     croakUntil=Date.now()+(r?.next_in_s||CROAK_GAP)*1000; const n=r?.pinged|0;
-    garageToast(n?`🐸 Croaked! ${n} toad${n===1?'':'s'} pinged`:'🐸 Croaked! No other toads have alerts on right now — try again later');
+    garageToast(n?`🌀 Croaked! ${n} toad${n===1?'':'s'} pinged`:'🌀 Croaked! No other toads have alerts on right now — try again later');
   }catch(e){ const m=String(e.message||e); const w=/next croak in (\d+)/i.exec(m); garageToast(m); if(w) croakUntil=Date.now()+Number(w[1])*1000; }
   paintCroakBtns(); if(btn) setTimeout(()=>{ if(btn.isConnected) btn.disabled=false; paintCroakBtns(); },1200);
 }
 function paintCroakBtns(){ const left=Math.max(0,Math.ceil((croakUntil-Date.now())/1000));
-  document.querySelectorAll('[data-croak]').forEach(b=>{ const base=b.dataset.croak; b.textContent=left?`🐸 Croaked ✓ · again in ${left>=60?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):left+'s'}`:base; b.classList.toggle('cooling',!!left); });
+  document.querySelectorAll('[data-croak]').forEach(b=>{ const base=b.dataset.croak; b.textContent=left?`🌀 Croaked ✓ · again in ${left>=60?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):left+'s'}`:base; b.classList.toggle('cooling',!!left); });
   clearTimeout(paintCroakBtns._t); if(left) paintCroakBtns._t=setTimeout(paintCroakBtns,1000); }
 function alertCard(state, pill, body, actions){ return `<div class="oacard ${state}"><div class="oahead"><b>🔔 Room alerts on this device</b><span class="oapill ${state}">${pill}</span></div><p class="oatext">${body}</p>${actions?`<div class="oaact">${actions}</div>`:''}</div>`; }
-const CROAK_BOX=`<div class="ocroak"><button type="button" id="ncroak" class="big ocroakbtn" data-croak="🐸 Send Croak Signal">🐸 Send Croak Signal</button><p class="oatext">Pings every toad who has alerts on: <i>“&lt;your name&gt; is croaking — come race!”</i> Not you. 1 croak every 2 min.</p></div>`;
+const CROAK_BOX=`<div class="ocroak"><button type="button" id="ncroak" class="big ocroakbtn" data-croak="🌀 Send Croak Signal">🌀 Send Croak Signal</button><p class="oatext">Pings every toad who has alerts on: <i>“&lt;your name&gt; is croaking — come race!”</i> Not you. 1 croak every 2 min.</p></div>`;
 const TEST_LINK=`<button type="button" id="nptest" class="linkbtn">Test this device</button>`;
 const testOk=()=>garageToast('✅ Test ping sent to this device only — check your notifications');
 async function paintNotify(){ const el=$('onotify'); if(!el) return; const gen=(paintNotify.g=(paintNotify.g||0)+1);
@@ -1656,7 +1656,7 @@ async function paintNotify(){ const el=$('onotify'); if(!el) return; const gen=(
 }
 setTimeout(()=>{ try{ if(typeof Notification!=='undefined'&&Notification.permission==='granted') Net.ensureSession?.().then(()=>Notify.syncPush()).catch(()=>{}); }catch{} },6000);
 Notify.onSwMessage(d=>{ if(d.tkPush){ if(state==='race'||state==='count') return;
-    if(d.croak){ if(!NET) garageToast(`🐸 ${d.host||'A toad'} is croaking — open Multi-Toad to race`); }
+    if(d.croak){ if(!NET) garageToast(`🌀 ${d.host||'A toad'} is croaking — open Multi-Toad to race`); }
     else if(d.code&&!NET) garageToast(`🏁 ${d.host||'A toad'} opened a Multi-Toad room — open Multi-Toad to hop in`);
     else if(d.test) garageToast('✅ Test ping received — alerts work on this device'); }
   else if(d.tkOpen){ try{ const u=new URL(d.tkOpen, location.href); const m=u.searchParams.get('mt');
@@ -2017,13 +2017,13 @@ async function paintJoinRequests(){
     renderLobby._reqRows=rows;
     const fresh=rows.filter(r=>!reqUi.seen.has(r.id)); rows.forEach(r=>reqUi.seen.add(r.id));
     const inLobby=state==='lobby'&&!$('online')?.classList.contains('hidden');
-    if(fresh.length){ try{ sound.sfx?.('ui'); navigator.vibrate?.(40); }catch{} if(!inLobby) garageToast(`🐸 ${fresh[0].requester_name||'A racer'} wants to join — answer back in Lore Lands`); }
+    if(fresh.length){ try{ sound.sfx?.('ui'); navigator.vibrate?.(40); }catch{} if(!inLobby) garageToast(`🌀 ${fresh[0].requester_name||'A racer'} wants to join — answer back in Lore Lands`); }
     drawJoinRequests(rows);
     const live=new Set(rows.map(r=>r.id));
     for(const k of roomPromptKeys('req:')){ const id=k.slice(4); if(!live.has(id)&&!reqUi.answered.has(id)) roomPromptClose(k); }
     const gate=reqGate();
     rows.forEach((r,i)=>{ const k='req:'+r.id; if(!inLobby||i>=3||reqUi.later.has(r.id)||reqUi.answered.has(r.id)){ if(!reqUi.answered.has(r.id)) roomPromptClose(k); return; }
-      roomPrompt({ key:k, tone:'req', icon:'🐸', title:`${r.requester_name||'A racer'} wants to join`, body:gate||`${NET.roster.length}/8 in room · ${reqLeft(r)}`,
+      roomPrompt({ key:k, tone:'req', icon:'🌀', title:`${r.requester_name||'A racer'} wants to join`, body:gate||`${NET.roster.length}/8 in room · ${reqLeft(r)}`,
         actions:[ { label:'Accept', cls:'ok', disabled:!!gate||reqUi.busy.has(r.id), fn:()=>answerJoinReq(r.id,true) }, { label:'Decline', cls:'no', disabled:reqUi.busy.has(r.id), fn:()=>answerJoinReq(r.id,false) }, { label:'Later', cls:'later', title:'Hide this — it stays in the Room tab', fn:()=>{ reqUi.later.add(r.id); roomPromptClose(k); } } ] }); });
     paintLobbyMini();
   }catch(e){ const msg=String(e.message||''); const box=$('lrequests'); if(/not host/i.test(msg)){ if(box) box.innerHTML='<p class="lhint">Taking over as host…</p>'; claimHostLoop(); } else if(box) box.innerHTML=`<p class="lhint">${esc(msg||'Could not load requests')}</p>`; }
@@ -2041,7 +2041,7 @@ function offerAcceptedSwitch(q){
   const stay=()=>{ clearTimeout(t); roomPromptClose(key); if(q.room_code&&q.room_code!==NET?.code) Net.releaseRoom?.(q.room_code).catch(()=>{}); };
   if(!NET){ enterAcceptedRoom({ status:'accepted', room_code:q.room_code, id:q.id }, q); return; }
   if(state!=='lobby'){ stay(); return; }
-  roomPrompt({ key, tone:'req', icon:'🐸', title:`${q.hostName||'A host'} accepted your request`, body:`You’re in room ${NET.code} right now. Switch to their room?`,
+  roomPrompt({ key, tone:'req', icon:'🌀', title:`${q.hostName||'A host'} accepted your request`, body:`You’re in room ${NET.code} right now. Switch to their room?`,
     actions:[ { label:'Switch rooms', cls:'ok', fn:()=>{ clearTimeout(t); roomPromptClose(key); leaveRoom(); show('online'); renderOnline(); enterAcceptedRoom({ status:'accepted', room_code:q.room_code, id:q.id }, q); } }, { label:'Stay here', cls:'no', fn:stay } ] });
   t=setTimeout(stay,30000); }
 function friendlyReqErr(m){ m=String(m||''); const map=[[/recently declined/i,'The host just declined — you can ask again in about 30 seconds.'],[/full/i,'That room is full (8/8).'],[/already racing/i,'That room is racing right now — try again when they’re back in Lore Lands.'],[/not found|expired/i,'That room just closed.'],[/private/i,'That room is private now — ask the host for the code.'],[/too many pending/i,'That host has a queue of requests — try again in a minute.'],[/rate limit/i,'Too many requests — wait a few minutes and try again.'],[/already host|already in group/i,'You’re already in that room.']];
@@ -2060,7 +2060,7 @@ function paintLobbyMini(){ if(!NET) return; const n=$('lminn'); if(n) n.textCont
   const sm=$('ostartmini'); if(sm){ sm.disabled=!!busy.length||!!NET.started||Date.now()-(NET.rosterChangedAt||0)<400; sm.title=busy.length?'Wait until everyone is back in Lore Lands':'Start the race on '+(TRACKS[NET.track]?.name||NET.track); }
   const w=$('lminwait'); if(w){ const t=busy.length?'Waiting for '+busy.map(p=>p.name||'toad').slice(0,2).join(', ')+'…':`Host picks · ${TRACKS[NET.track]?.name||NET.track}`; if(w.textContent!==t) w.textContent=t; }
   const reqN=NET.isHost?(renderLobby._reqRows||[]).length:0;
-  for(const id of ['lminreq','ltabreq']){ const el=$(id); if(!el) continue; el.classList.toggle('hidden',!reqN); el.textContent=reqN?(id==='lminreq'?`🐸 ${reqN} request${reqN>1?'s':''}`:String(reqN)):''; }
+  for(const id of ['lminreq','ltabreq']){ const el=$(id); if(!el) continue; el.classList.toggle('hidden',!reqN); el.textContent=reqN?(id==='lminreq'?`🌀 ${reqN} request${reqN>1?'s':''}`:String(reqN)):''; }
 }
 function renderLobby(quiet){ if(!NET||$('online').classList.contains('hidden')) return;
   $('online').classList.add('side','lobby'); const open=TRACK_ORDER.filter((t,i)=>i<P.unlocked);
@@ -2090,7 +2090,7 @@ function renderLobby(quiet){ if(!NET||$('online').classList.contains('hidden')) 
     <div class="ltabs" role="tablist" aria-label="Garage sections">${[['room','room','Room'],['gear','gear','Gear'],['voice','mic','Voice'],['emote','smile','Emotes'],['move','move','Drive']].map(([id,ic,label])=>`<button class="small ${tab===id?'on':''}" data-lt="${id}" role="tab" aria-selected="${tab===id}">${ico(ic,14)}<span>${label}</span>${id==='room'?'<i class="ltabbadge hidden" id="ltabreq"></i>':''}</button>`).join('')}</div>
     <div class="lscroll" tabindex="0" aria-label="Garage section — scroll for more">
     <div id="lpane-room" class="lpane room ${tab==='room'?'':'hidden'}"><p class="lhint">Invite with the code above, or list this group publicly so others can request to join.</p>
-    <div class="lcroak"><button type="button" id="lcroak" class="small lcroakbtn" data-croak="🐸 Croak — call toads here">🐸 Croak — call toads here</button><p class="lhint">${(NET.visibility||'private')==='public'?'Pings every toad with alerts on — they can tap to ask to join.':'Pings every toad with alerts on. Private room: they’ll ask you for the code.'}</p></div>
+    <div class="lcroak"><button type="button" id="lcroak" class="small lcroakbtn" data-croak="🌀 Croak — call toads here">🌀 Croak — call toads here</button><p class="lhint">${(NET.visibility||'private')==='public'?'Pings every toad with alerts on — they can tap to ask to join.':'Pings every toad with alerts on. Private room: they’ll ask you for the code.'}</p></div>
     ${NET.isHost?`<div class="field visrow"><label class="llbl" for="lvis">Group visibility</label>
       <select id="lvis" aria-label="Group visibility"><option value="private" ${(NET.visibility||'private')==='private'?'selected':''}>Private — code only</option><option value="public" ${NET.visibility==='public'?'selected':''}>Public — listed in Open Groups</option></select></div>
       <div id="lrequests" class="lrequests" aria-live="polite"></div>${LORE_ON?`<div class="field"><button type="button" id="lrestart" class="small">Restart lands</button><p class="lhint">Resets the Lore Lands for everyone in this room (back to Sunfield). Everyone’s personal credit is kept.</p></div>`:''}`:`<p class="lhint">Visibility: <b>${(NET.visibility||'private')==='public'?'Public':'Private'}</b></p>`}
