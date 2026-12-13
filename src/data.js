@@ -151,7 +151,7 @@ export const TRAILS=[
 ];
 export const HORNS=[
  { id:'beep', name:'Pond beep', ico:'📯', desc:'a friendly double beep', notes:[660,660], how:'starter' }, { id:'koto', name:'Koto pluck', ico:'🎶', desc:'three rising koto notes', notes:[523,784,1046], how:'starter' },
- { id:'croak', name:'Toad croak', ico:'🐸', desc:'a deep, proud croak', notes:[140,110], how:'finish 3 races' }, { id:'taiko', name:'Taiko drum', ico:'🥁', desc:'two booming taiko hits and a call', notes:[90,90,120], how:'clear Chapter 4' },
+ { id:'croak', name:'Toad croak', ico:'🌀', desc:'a deep, proud croak', notes:[140,110], how:'finish 3 races' }, { id:'taiko', name:'Taiko drum', ico:'🥁', desc:'two booming taiko hits and a call', notes:[90,90,120], how:'clear Chapter 4' },
 ];
 export const POSES=[
  { id:'hop', name:'Victory hop', ico:'🦘', desc:'a joyful double hop', how:'starter' }, { id:'spin', name:'Spin', ico:'🌀', desc:'a full victory twirl', how:'starter' }, { id:'bow', name:'Bushido bow', ico:'🙇', desc:'a calm, respectful bow', how:'clear Chapter 2' }, { id:'wave', name:'Leaf wave', ico:'👋', desc:'waves to the crowd', how:'win 3 races' },

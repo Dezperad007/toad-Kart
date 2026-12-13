@@ -317,7 +317,7 @@ async function croak(req: Request, body: any) {
   const pub = !!room && room.visibility === 'public' && room.open && room.list_id;
   const kind = !room ? 'open' : pub ? 'public' : 'private';
   const q = new URLSearchParams({ croak: '1', h: name }); if (pub) { q.set('mt', String(room.list_id)); q.set('tr', String(room.track || '')); }
-  const title = kind === 'public' ? `🐸 ${name} is croaking from a room!` : `🐸 ${name} is croaking!`;
+  const title = kind === 'public' ? `🌀 ${name} is croaking from a room!` : `🌀 ${name} is croaking!`;
   const text = (kind === 'public' ? `Public room on ${track} (${room.n | 0}/8) — tap to ask to join.`
     : kind === 'private' ? `They’re in a private room on ${track}. Open Multi-Toad and ask ${name} for the code.`
     : 'Come race Toad Kart! Tap to open Multi-Toad and jump in.').slice(0, 128);
@@ -351,8 +351,8 @@ async function tgToken(): Promise<string | null> {
   return tgTok;
 }
 function tgCaption(kind: string, name: string, track: string, n: number, link: string) {
-  const head = `🐸 <b>${tgEsc(name)}</b> is croaking from a Multi-Toad room!`;
-  if (kind === 'open') return `🐸 <b>${tgEsc(name)}</b> is croaking — come race Toad Kart!\n<a href="${tgEsc(link)}">Open Multi-Toad →</a>`;
+  const head = `🌀 <b>${tgEsc(name)}</b> is croaking from a Multi-Toad room!`;
+  if (kind === 'open') return `🌀 <b>${tgEsc(name)}</b> is croaking — come race Toad Kart!\n<a href="${tgEsc(link)}">Open Multi-Toad →</a>`;
   return kind === 'public'
     ? `${head}\nTrack: ${tgEsc(track)} (${n | 0}/8)\n<a href="${tgEsc(link)}">Tap to ask to join →</a>`
     : `${head}\nThey’re in a private room on ${tgEsc(track)} — ask ${tgEsc(name)} for the code.\n<a href="${tgEsc(link)}">Open Toad Kart →</a>`;
@@ -394,7 +394,7 @@ async function tgAdmin(req: Request, body: any, mode: 'check' | 'setup') {
   if (me?.ok && chat) { const m = await call('getChatMember', { chat_id: chat, user_id: me.result.id }); out.member = m?.ok ? m.result?.status : String(m?.description || 'failed'); }
   if (mode === 'setup') {
     await db().from('tk_notify_cfg').delete().eq('k', 'tg_admin_nonce'); // single use
-    const caption = '🐸 Toad Kart croak alerts are now connected to this chat!';
+    const caption = '🌀 Toad Kart croak alerts are now connected to this chat!';
     let r: any = await call('sendPhoto', { chat_id: chat, photo: `${ORIGIN}/notif/croak.jpg`, caption });
     out.photo = r?.ok ? 'accepted' : String(r?.description || 'failed');
     if (!r?.ok) { r = await call('sendMessage', { chat_id: chat, text: caption }); out.fallback_text = r?.ok ? 'sent' : String(r?.description || 'failed'); }
