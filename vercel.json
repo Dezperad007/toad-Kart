@@ -1,5 +1,9 @@
 {
   "rewrites": [
-    { "source": "/s", "destination": "/api/share" }
+    { "source": "/s", "destination": "/api/share" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/privacy/", "destination": "/privacy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/terms/", "destination": "/terms/index.html" }
   ]
 }

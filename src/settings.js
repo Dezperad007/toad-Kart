@@ -111,7 +111,8 @@ export function renderSettings(el, onChange, ctx={}){
    ${row('Talk mode',sel('vcMode',[['ptt','Push-to-talk (hold 🎙 / V)'],['open','Open mic']]))}${row('Mute new players by default',chk('vcMuteNew'),'strangers start muted; unmute who you trust')}
    ${row('Voice volume',rng('vcVol',0,1.5,0.05))}${row('Echo cancellation',chk('vcEcho'))}${row('Noise suppression',chk('vcNoise'))}
    <p class="note">Blocked players: ${S.vcBlocked.length} ${S.vcBlocked.length?'<button class="small" id="vcunblock">Unblock all</button>':''}</p></div>
-  <p class="row"><button class="small" id="sreset">Reset to defaults</button></p>`;
+  <p class="row"><button class="small" id="sreset">Reset to defaults</button></p>
+  <p class="legallinks setlegal"><a href="/privacy">privacy</a> · <a href="/terms">terms</a></p>`;
   el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ ctx.sound?.click?.(); el.dataset.tab=b.dataset.tab; el.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b)); el.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('hidden',p.dataset.pane!==b.dataset.tab)); });
   el.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('hidden',p.dataset.pane!==tab));
   el.querySelectorAll('[data-s]').forEach(i=>i.oninput=i.onchange=async()=>{ const k=i.dataset.s; if(k==='autoGas') S.autoGasUser=true; if(k==='assist') S.assistUser=true; S[k]=i.type==='checkbox'?i.checked:i.type==='range'?+i.value:i.value; if(i.type==='range') i.nextElementSibling.textContent=i.value;

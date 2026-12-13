@@ -1047,3 +1047,8 @@ body.rm #rprompt .rpcard,body.rm #online.lobby .lreqbadge{animation:none}
 .gi{position:relative}
 .gi .gishare{margin-top:6px;align-self:flex-start;min-height:30px;padding:3px 12px;border-radius:8px;border:1px solid rgba(255,216,110,.75);background:rgba(255,216,110,.14);color:#ffe39a;font:700 11px system-ui,sans-serif;cursor:pointer}
 .gi .gishare:hover,.gi .gishare:focus-visible{background:rgba(255,216,110,.3)}
+/* legal pages: small, muted privacy · terms links */
+.legallinks a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-color:currentColor}
+#start .fine .legallinks{margin-left:.45em;white-space:nowrap;opacity:.9}
+.creditslegal,.setlegal{margin:10px 0 0;font-size:12px;opacity:.6;text-align:center}
+.creditslegal a,.setlegal a{color:var(--ink)}
